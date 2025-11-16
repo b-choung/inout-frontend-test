@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "Cafe24 Ssurround";
+  src: url("./assets/fonts/Cafe24Ssurround.ttf");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Cafe24 Ssurround air";
+  src: url("./assets/fonts/Cafe24SsurroundAir.ttf");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "LeeSeoyun";
+  src: url("./assets/fonts/LeeSeoyun.ttf");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Campton";
+  font-weight: 300;
+  src: url("./assets/fonts/campton-light-webfont.otf") format("opentype");
+  unicode-range: U+0030-0039, U+0020-007F, U+2000-2FFFF, U+3200-32FF, U+E007E,
+    U+0061-007A, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Campton";
+  font-weight: 400;
+  src: url("./assets/fonts/campton-book-webfont.otf") format("opentype");
+  unicode-range: U+0030-0039, U+0020-007F, U+2000-2FFFF, U+3200-32FF, U+E007E,
+    U+0061-007A, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Campton";
+  font-weight: 500;
+  src: url("assets/fonts/campton-medium-webfont.otf") format("opentype");
+  unicode-range: U+0030-0039, U+0020-007F, U+2000-2FFFF, U+3200-32FF, U+E007E,
+    U+0061-007A, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Campton";
+  font-weight: 700;
+  src: url("./assets/fonts/campton-semibold-webfont.otf") format("opentype");
+  unicode-range: U+0030-0039, U+0020-007F, U+2000-2FFFF, U+3200-32FF, U+E007E,
+    U+0061-007A, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Campton";
+  font-weight: 900;
+  src: url("./assets/fonts/campton-bold-webfont.otf") format("opentype");
+  unicode-range: U+0030-0039, U+0020-007F, U+2000-2FFFF, U+3200-32FF, U+E007E,
+    U+0061-007A, U+0041-005A;
+}
+
+:root {
+  margin: 0;
+  font-family: Campton, Noto Sans KR;
+  font-weight: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* -webkit-overflow-scrolling: touch; */
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  position: relative;
+  width: 100vw;
+  max-width: 428px;
+  height: auto;
+  min-height: 100vh;
+  margin: auto;
+  background: #fff;
+}
