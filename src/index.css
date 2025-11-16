@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 @font-face {
   font-family: "Cafe24 Ssurround";
   src: url("./assets/fonts/Cafe24Ssurround.ttf");
