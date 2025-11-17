@@ -83,3 +83,16 @@ body {
 .font-noto {
   font-family: "Noto Sans KR", sans-serif;
 }
+
+.font-cafe {
+  font-family: "Cafe24 Ssurround", "Noto Sans KR";
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE, Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
