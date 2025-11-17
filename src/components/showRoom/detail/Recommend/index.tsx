@@ -1,10 +1,30 @@
 import List from "./List";
+import type { IRecommend } from "../../../../types/api/recommend";
+import { useMultiple } from "../../../../api/useMultiple";
+import { EP_BOTTOM_SECTION_ITEMS } from "../../../../api/endpoints";
 
-export default function Recommend() {
+interface IProps {
+  sectionData: IRecommend[];
+}
+export default function Recommend({ sectionData }: IProps) {
+  const urls = sectionData.map((section) =>
+    EP_BOTTOM_SECTION_ITEMS(section.section_idx)
+  );
+  const { data: sectionItems } = useMultiple(urls);
+
   return (
-    <div>
-      <List />
-      <List />
-    </div>
+    <>
+      {sectionItems.length > 0 && (
+        <div className="px-5 pb-10">
+          {sectionData.map((section, idx) => (
+            <List
+              sectionData={sectionData[idx]}
+              listData={sectionItems[idx]}
+              key={section.section_idx}
+            />
+          ))}
+        </div>
+      )}
+    </>
   );
 }

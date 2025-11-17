@@ -7,7 +7,7 @@ import { fetcher } from "./api/fetcher.ts";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <SWRConfig value={{ fetcher, revalidateOnFocus: true }}>
+    <SWRConfig value={{ fetcher, revalidateOnFocus: false }}>
       <App />
     </SWRConfig>
   </StrictMode>
