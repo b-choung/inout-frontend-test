@@ -1,15 +1,24 @@
+import type { Dispatch, SetStateAction } from "react";
 import type { IRoomItem } from "../../../../types/api/showroom";
 import Arrow from "../../../icon/Arrow";
 
 interface IProps {
   items: IRoomItem[];
+  setIsBottomSheetOpen: Dispatch<SetStateAction<boolean>>;
 }
-export default function UsedItems({ items }: IProps) {
+export default function UsedItems({ items, setIsBottomSheetOpen }: IProps) {
   const showItems = items.slice(0, 5);
   const remains = items.length - 5;
 
+  const onClickUsedItem = () => {
+    setIsBottomSheetOpen(true);
+  };
+
   return (
-    <section className="flex mb-[45px] pl-3 cursor-pointer">
+    <section
+      onClick={onClickUsedItem}
+      className="flex mb-[45px] pl-3 cursor-pointer"
+    >
       <ul className="flex gap-1.5">
         {showItems.map((item, idx) => (
           <li
