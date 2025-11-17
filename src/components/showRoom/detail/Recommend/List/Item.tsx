@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { IShowroomDetail } from "../../../../../types/api/showroom";
 import { useDrag } from "@use-gesture/react";
+import defaultProfile from "../../../../../assets/img/profile_default.webp";
 
 interface IProps {
   data: IShowroomDetail[];
@@ -37,7 +38,12 @@ export default function Item({ data }: IProps) {
             <p className="text-[13px] font-medium">{item.title}</p>
             <div className="flex gap-1.5">
               <div className="w-4 h-4 rounded-full overflow-hidden">
-                <img src={item.profile_img} alt={item.member_name} />
+                <img
+                  src={
+                    item.profile_img === "0" ? defaultProfile : item.profile_img
+                  }
+                  alt={item.member_name}
+                />
               </div>
               <p className="text-[#8D949F] text-[11px] font-medium">
                 {item.member_name}
