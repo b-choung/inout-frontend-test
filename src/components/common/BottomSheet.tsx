@@ -1,14 +1,17 @@
 import { useSpring, animated } from "@react-spring/web";
 import { useDrag } from "@use-gesture/react";
-import type { ReactNode } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useEffect } from "react";
 
 interface IProps {
   children: ReactNode;
-  onClose: () => void;
+  setIsBottomSheetOpen: Dispatch<SetStateAction<boolean>>;
 }
 
-export default function BottomSheet({ children, onClose }: IProps) {
+export default function BottomSheet({
+  children,
+  setIsBottomSheetOpen,
+}: IProps) {
   const SHEET_HEIGHT = window.innerHeight * 0.8;
   const CLOSE_THRESHOLD = 120;
 
@@ -20,7 +23,9 @@ export default function BottomSheet({ children, onClose }: IProps) {
   const closeSheet = () => {
     api.start({
       y: SHEET_HEIGHT,
-      onResolve: onClose,
+      onResolve: () => {
+        setIsBottomSheetOpen(false);
+      },
     });
   };
 
@@ -55,8 +60,12 @@ export default function BottomSheet({ children, onClose }: IProps) {
   }, []);
 
   return (
-    <div className="fixed top-11 bottom-[34px] w-[375px] bg-black/50">
+    <div
+      onClick={closeSheet}
+      className="fixed top-11 bottom-[34px] w-[375px] bg-black/50"
+    >
       <animated.div
+        onClick={(e) => e.stopPropagation()}
         style={{ y }}
         className="fixed bottom-[34px] left-1/2 -translate-x-1/2 w-[375px] h-[80%] bg-white rounded-t-3xl touch-none"
       >

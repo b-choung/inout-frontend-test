@@ -27,7 +27,7 @@ function ShowRoomDetail() {
       {sectionsData && <Recommend sectionData={sectionsData} />}
       <Bottom />
       {roomData && isBottomSheetOpen && (
-        <BottomSheet onClose={() => setIsBottomSheetOpen(false)}>
+        <BottomSheet setIsBottomSheetOpen={setIsBottomSheetOpen}>
           <UsedItemPurchase itemsData={roomData.room_items} />
         </BottomSheet>
       )}
