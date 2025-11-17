@@ -1,7 +1,5 @@
-const baseUrl = import.meta.env.VITE_API_ENDPOINT || "http://localhost:8080";
-
 export async function client(url: string, options?: RequestInit) {
-  const res = await fetch(`${baseUrl}${url}`, {
+  const res = await fetch(url, {
     headers: {
       "Content-Type": "application/json",
     },
