@@ -1,12 +1,33 @@
+import { useRef } from "react";
 import type { IShowroomDetail } from "../../../../../types/api/showroom";
+import { useDrag } from "@use-gesture/react";
 
 interface IProps {
   data: IShowroomDetail[];
 }
 
 export default function Item({ data }: IProps) {
+  const scrollRef = useRef<HTMLUListElement>(null);
+  useDrag(
+    ({ delta }) => {
+      const deltaX = delta[0];
+      if (scrollRef.current) {
+        scrollRef.current.scrollLeft -= deltaX;
+      }
+    },
+    {
+      target: scrollRef,
+      axis: "x",
+      pointer: { capture: true },
+      filterTaps: true,
+    }
+  );
+
   return (
-    <ul className="flex gap-2.5 overflow-hidden touch-pan-y">
+    <ul
+      ref={scrollRef}
+      className="flex gap-2.5 overflow-hidden touch-pan-y select-none"
+    >
       {data.map((item) => (
         <li key={item.showroom_idx}>
           <div className="w-[148px] h-[193px] rounded-2xl overflow-hidden">
