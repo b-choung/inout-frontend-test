@@ -15,7 +15,7 @@ export default function Nav() {
 
   return (
     <nav
-      className={`fixed pt-3.5 pl-5 w-full h-[50px] transition-colors duration-300 ${
+      className={`fixed top-11 pt-3.5 pl-5 w-[375px] h-[50px] transition-colors duration-300 ${
         isTop ? "bg-transparent" : "bg-white"
       }`}
     >
