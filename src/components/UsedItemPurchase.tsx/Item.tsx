@@ -3,7 +3,7 @@ import type { IRoomItem } from "../../types/api/showroom";
 import Apple from "../icon/Apple";
 import CheckDisabled from "../icon/CheckDisabled";
 import CheckFalse from "../icon/CheckFalse";
-import CheckTrue from "../icon/checkTrue";
+import CheckTrue from "../icon/CheckTrue";
 
 interface IProps {
   data: IRoomItem;
