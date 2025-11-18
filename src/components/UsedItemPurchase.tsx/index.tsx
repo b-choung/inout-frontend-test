@@ -37,6 +37,7 @@ export default function UsedItemPurchase({
   useEffect(() => {
     if (!purchasedData) return;
     setCheckedList(getAvailableItems());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [itemsData, purchasedData]);
 
   return (
@@ -65,7 +66,7 @@ export default function UsedItemPurchase({
           />
         ))}
       </ul>
-      <Bottom setIsModalOn={setIsModalOn} />
+      <Bottom checkedList={checkedList} setIsModalOn={setIsModalOn} />
     </section>
   );
 }
