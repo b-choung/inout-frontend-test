@@ -7,8 +7,11 @@ export async function client(url: string, options?: RequestInit) {
   });
 
   if (!res.ok) {
-    const errorData = await res.text().catch(() => "");
-    throw new Error(errorData || "API Error");
+    const errorText = await res.text().catch(() => "");
+    throw {
+      status: res.status,
+      message: errorText || res.statusText || "API Error",
+    };
   }
 
   return res.json();

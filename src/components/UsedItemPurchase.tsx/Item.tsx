@@ -49,7 +49,9 @@ export default function Item({
           </p>
           <div className="flex gap-[3.92px]">
             <Apple />
-            <p className="font-semibold leading-[120%] tracking-[-0.5px]">20</p>
+            <p className="font-semibold leading-[120%] tracking-[-0.5px]">
+              {data.price}
+            </p>
           </div>
         </div>
       </div>

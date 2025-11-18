@@ -1,5 +1,6 @@
 import { useState } from "react";
 import useSWR from "swr";
+import { Toaster } from "react-hot-toast";
 import Nav from "../components/nav/Nav";
 import Recommend from "../components/showRoom/detail/Recommend";
 import Room from "../components/showRoom/detail/Room";
@@ -11,10 +12,13 @@ import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
+import type { IRoomItem } from "../shared/types/api/showroom.ts";
+import { TOAST_OPTIONS } from "../shared/constant/toast.ts";
 
 function ShowRoomDetail() {
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
   const [isModalOn, setIsModalOn] = useState(false);
+  const [checkedList, setCheckedList] = useState<IRoomItem[]>([]);
   const { id } = useParams();
   const { data: roomData } = useSWR(EP_SHOWROOM_DETAIL(id || ""));
   const { data: sectionsData } = useSWR(EP_BOTTOM_SECTION);
@@ -35,6 +39,8 @@ function ShowRoomDetail() {
           setIsBottomSheetOpen={setIsBottomSheetOpen}
         >
           <UsedItemPurchase
+            checkedList={checkedList}
+            setCheckedList={setCheckedList}
             itemsData={roomData?.room_items ?? []}
             setIsModalOn={setIsModalOn}
           />
@@ -42,9 +48,13 @@ function ShowRoomDetail() {
       )}
       {isModalOn && (
         <Modal>
-          <PurchaseConfirm />
+          <PurchaseConfirm
+            setIsModalOn={setIsModalOn}
+            checkedList={checkedList}
+          />
         </Modal>
       )}
+      <Toaster {...TOAST_OPTIONS} />
     </div>
   );
 }

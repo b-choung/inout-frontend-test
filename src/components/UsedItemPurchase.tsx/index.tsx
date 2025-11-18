@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import { useEffect, type Dispatch, type SetStateAction } from "react";
 import useSWR from "swr";
 import Item from "./Item";
 import Top from "./Top";
@@ -9,11 +9,17 @@ import type { IRoomItem } from "../../shared/types/api/showroom";
 interface IProps {
   itemsData: IRoomItem[];
   setIsModalOn: Dispatch<SetStateAction<boolean>>;
+  checkedList: IRoomItem[];
+  setCheckedList: Dispatch<SetStateAction<IRoomItem[]>>;
 }
 
-export default function UsedItemPurchase({ itemsData, setIsModalOn }: IProps) {
+export default function UsedItemPurchase({
+  itemsData,
+  setIsModalOn,
+  checkedList,
+  setCheckedList,
+}: IProps) {
   const { data: purchasedData } = useSWR(EP_PURCHASED);
-  const [checkedList, setCheckedList] = useState<IRoomItem[]>([]);
 
   const isPurchasedItem = (item: IRoomItem) =>
     purchasedData?.some(
