@@ -1,12 +1,13 @@
 import type { Dispatch, SetStateAction } from "react";
 import useSWRMutation from "swr/mutation";
+import { mutate } from "swr";
 import toast from "react-hot-toast";
 
 import Button from "../common/Button";
 
 import { purchaseItems } from "../../api/post/purchase";
 import type { IRoomItem } from "../../shared/types/api/showroom";
-import { EP_ITEM_PURCHASE } from "../../shared/constant/endpoints";
+import { EP_ITEM_PURCHASE, EP_POINT } from "../../shared/constant/endpoints";
 import pay from "../../assets/img/pay.webp";
 
 interface IProps {
@@ -28,6 +29,7 @@ export default function PurchaseConfirm({ setIsModalOn, checkedList }: IProps) {
         items: checkedList.map((item) => item.room_item_idx),
       });
       toast.success("상품 구매를 완료했어요");
+      mutate(EP_POINT);
     } catch (err) {
       if (
         err &&

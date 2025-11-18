@@ -1,6 +1,7 @@
+import { mutate } from "swr";
 import useSWRMutation from "swr/mutation";
 import Button from "./common/Button";
-import { EP_RESET_DB } from "../shared/constant/endpoints";
+import { EP_POINT, EP_RESET_DB } from "../shared/constant/endpoints";
 
 async function resetFetcher(url: string) {
   const res = await fetch(url, { method: "GET" });
@@ -16,6 +17,7 @@ export default function Reset() {
   const onClickReset = async () => {
     try {
       await trigger();
+      mutate(EP_POINT);
     } catch (err) {
       console.error(err);
     }
