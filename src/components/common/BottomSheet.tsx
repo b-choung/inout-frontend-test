@@ -1,6 +1,6 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useEffect, useState } from "react";
-import { useDragPosition } from "../../hooks/useDragPosition";
+import { useDragPosition } from "../../shared/hooks/useDragPosition";
 
 interface IProps {
   children: ReactNode;

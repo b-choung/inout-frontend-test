@@ -1,8 +1,8 @@
+import Item from "./Item";
 import type {
   IRecommend,
   IRecommendList,
-} from "../../../../../types/api/recommend";
-import Item from "./Item";
+} from "../../../../../shared/types/api/recommend";
 
 interface IProps {
   sectionData: IRecommend;

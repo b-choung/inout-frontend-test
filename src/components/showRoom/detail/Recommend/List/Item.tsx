@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import type { IShowroomDetail } from "../../../../../types/api/showroom";
 import { useDrag } from "@use-gesture/react";
 import defaultProfile from "../../../../../assets/img/profile_default.webp";
+import type { IShowroomDetail } from "../../../../../shared/types/api/showroom";
 
 interface IProps {
   data: IShowroomDetail[];

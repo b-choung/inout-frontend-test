@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { IRoomItem } from "../../../../types/api/showroom";
 import Arrow from "../../../icon/Arrow";
+import type { IRoomItem } from "../../../../shared/types/api/showroom";
 
 interface IProps {
   items: IRoomItem[];

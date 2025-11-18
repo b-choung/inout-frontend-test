@@ -1,7 +1,7 @@
 import List from "./List";
-import type { IRecommend } from "../../../../types/api/recommend";
 import { useMultiple } from "../../../../api/useMultiple";
 import { EP_BOTTOM_SECTION_ITEMS } from "../../../../api/endpoints";
+import type { IRecommend } from "../../../../shared/types/api/recommend";
 
 interface IProps {
   sectionData: IRecommend[];

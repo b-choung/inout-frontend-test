@@ -1,9 +1,9 @@
 import { type Dispatch, type SetStateAction } from "react";
-import type { IRoomItem } from "../../types/api/showroom";
 import Apple from "../icon/Apple";
 import CheckDisabled from "../icon/CheckDisabled";
 import CheckFalse from "../icon/CheckFalse";
 import CheckTrue from "../icon/CheckTrue";
+import type { IRoomItem } from "../../shared/types/api/showroom";
 
 interface IProps {
   data: IRoomItem;
