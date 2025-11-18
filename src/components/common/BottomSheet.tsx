@@ -1,85 +1,84 @@
-import { useSpring, animated } from "@react-spring/web";
-import { useDrag } from "@use-gesture/react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useDragPosition } from "../../hooks/useDragPosition";
 
 interface IProps {
   children: ReactNode;
+  isBottomSheetOpen: boolean;
   setIsBottomSheetOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 export default function BottomSheet({
   children,
   setIsBottomSheetOpen,
+  isBottomSheetOpen,
 }: IProps) {
-  const SHEET_HEIGHT = window.innerHeight * 0.8;
-  const CLOSE_THRESHOLD = 120;
+  const [sheetHeight, setSheetHeight] = useState(window.innerHeight * 0.8);
+  const [visible, setVisible] = useState(false);
+  const [transitionEnabled, setTransitionEnabled] = useState(false);
 
-  const [{ y }, api] = useSpring(() => ({
-    y: SHEET_HEIGHT,
-    config: { tension: 260, friction: 30 },
-  }));
-
-  const closeSheet = () => {
-    api.start({
-      y: SHEET_HEIGHT,
-      onResolve: () => {
-        setIsBottomSheetOpen(false);
-      },
-    });
+  const onClickDim = () => {
+    setVisible(false);
+    setTransitionEnabled(true);
   };
 
-  const bind = useDrag(
-    ({ down, movement: [, my], last }) => {
-      if (down) {
-        api.start({ y: my > 0 ? my : 0 });
-        return;
-      }
+  const { translateY, onDragStart, onDragMove, onDragEnd, isDragging } =
+    useDragPosition(sheetHeight, 0.4, () => setVisible(false));
 
-      if (last) {
-        if (my > CLOSE_THRESHOLD) {
-          closeSheet();
-        } else {
-          api.start({ y: 0 });
-        }
-      }
-    },
-    { axis: "y" }
-  );
+  const onTransitionEnd = () => {
+    if (!visible) setIsBottomSheetOpen(false);
+  };
+
+  const sheetTranslateY = visible ? translateY : sheetHeight;
 
   useEffect(() => {
-    api.start({ y: 0 });
-  }, [api]);
+    if (isBottomSheetOpen) {
+      setTransitionEnabled(true);
+      requestAnimationFrame(() => setVisible(true));
+    } else {
+      setVisible(false);
+    }
+  }, [isBottomSheetOpen]);
 
   useEffect(() => {
-    const originalStyle = window.getComputedStyle(document.body).overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = originalStyle;
-    };
+    const handleResize = () => setSheetHeight(window.innerHeight * 0.8);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
     <div
-      onClick={closeSheet}
-      className="fixed top-11 bottom-[34px] w-[375px] bg-black/50"
+      onClick={onClickDim}
+      className={`fixed top-11 bottom-[34px] w-[375px] bg-black/50 transition-opacity duration-300 ${
+        isBottomSheetOpen
+          ? "opacity-100 pointer-events-auto"
+          : "opacity-0 pointer-events-none"
+      }`}
     >
-      <animated.div
+      <div
+        onTransitionEnd={onTransitionEnd}
+        onMouseDown={onDragStart}
+        onTouchStart={onDragStart}
+        onMouseMove={onDragMove}
+        onTouchMove={onDragMove}
+        onMouseUp={onDragEnd}
+        onTouchEnd={onDragEnd}
         onClick={(e) => e.stopPropagation()}
-        style={{ y }}
-        className="fixed bottom-[34px] left-1/2 -translate-x-1/2 w-[375px] h-[80%] bg-white rounded-t-3xl touch-none"
+        className={`fixed left-1/2 -translate-x-1/2 bottom-0 w-[375px] h-[80%] bg-white rounded-t-3xl shadow-lg ${
+          transitionEnabled && !isDragging
+            ? "transition-transform duration-300 ease-out"
+            : ""
+        }`}
+        style={{ transform: `translateY(${sheetTranslateY}px)` }}
       >
         <div className="fixed flex justify-center items-center w-full h-8">
-          <div
-            {...bind()}
-            className="w-[50px] h-[6.5px] bg-[#E6E7EA] rounded-full touch-none cursor-grab active:cursor-grabbing"
-          />
+          <div className="w-[50px] h-[6.5px] bg-[#E6E7EA] rounded-full touch-none cursor-grab active:cursor-grabbing" />
         </div>
 
         <div className="pt-8 h-[calc(100%-6.5px)] overflow-y-auto">
           {children}
         </div>
-      </animated.div>
+      </div>
     </div>
   );
 }

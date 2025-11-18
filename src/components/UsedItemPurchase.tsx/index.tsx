@@ -4,13 +4,14 @@ import Item from "./Item";
 import Top from "./Top";
 import Bottom from "./Bottom";
 import { EP_PURCHASED } from "../../api/endpoints";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 
 interface IProps {
   itemsData: IRoomItem[];
+  setIsModalOn: Dispatch<SetStateAction<boolean>>;
 }
 
-export default function UsedItemPurchase({ itemsData }: IProps) {
+export default function UsedItemPurchase({ itemsData, setIsModalOn }: IProps) {
   const { data: purchasedData } = useSWR(EP_PURCHASED);
   const [checkedList, setCheckedList] = useState<IRoomItem[]>([]);
 
@@ -56,7 +57,7 @@ export default function UsedItemPurchase({ itemsData }: IProps) {
           />
         ))}
       </ul>
-      <Bottom />
+      <Bottom setIsModalOn={setIsModalOn} />
     </section>
   );
 }

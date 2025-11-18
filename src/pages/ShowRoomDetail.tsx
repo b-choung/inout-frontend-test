@@ -9,9 +9,11 @@ import Top from "../components/common/Top";
 import Bottom from "../components/common/Bottom";
 import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
+import Modal from "../components/common/Modal.tsx";
 
 function ShowRoomDetail() {
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
+  const [isModalOn, setIsModalOn] = useState(false);
   const { id } = useParams();
   const { data: roomData } = useSWR(EP_SHOWROOM_DETAIL(id || ""));
   const { data: sectionsData } = useSWR(EP_BOTTOM_SECTION);
@@ -26,11 +28,18 @@ function ShowRoomDetail() {
       <div className="h-2.5 bg-[#EEF1F3]" />
       {sectionsData && <Recommend sectionData={sectionsData} />}
       <Bottom />
-      {roomData && isBottomSheetOpen && (
-        <BottomSheet setIsBottomSheetOpen={setIsBottomSheetOpen}>
-          <UsedItemPurchase itemsData={roomData.room_items} />
+      {isBottomSheetOpen && (
+        <BottomSheet
+          isBottomSheetOpen={isBottomSheetOpen}
+          setIsBottomSheetOpen={setIsBottomSheetOpen}
+        >
+          <UsedItemPurchase
+            itemsData={roomData?.room_items ?? []}
+            setIsModalOn={setIsModalOn}
+          />
         </BottomSheet>
       )}
+      {isModalOn && <Modal />}
     </div>
   );
 }

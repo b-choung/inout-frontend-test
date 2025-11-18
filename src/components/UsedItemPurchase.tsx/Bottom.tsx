@@ -1,7 +1,16 @@
+import type { Dispatch, SetStateAction } from "react";
 import Button from "../common/Button";
 import Apple from "../icon/Apple";
 
-export default function Bottom() {
+interface IProps {
+  setIsModalOn: Dispatch<SetStateAction<boolean>>;
+}
+
+export default function Bottom({ setIsModalOn }: IProps) {
+  const onClickPurchase = () => {
+    setIsModalOn(true);
+  };
+
   return (
     <div className="flex justify-between items-center p-3 pl-5">
       <div className="flex gap-[10.26px]">
@@ -13,7 +22,10 @@ export default function Bottom() {
           </p>
         </div>
       </div>
-      <Button className="text-[15px] font-medium leading-[100%] tracking-[-0.615px]">
+      <Button
+        onClick={onClickPurchase}
+        className="text-[15px] font-medium leading-[100%] tracking-[-0.615px]"
+      >
         구매하기
       </Button>
     </div>
