@@ -1,11 +1,13 @@
 import type { Dispatch, SetStateAction } from "react";
 import useSWRMutation from "swr/mutation";
-import Button from "../common/Button";
-import { EP_ITEM_PURCHASE } from "../../api/endpoints";
-import { purchaseItems } from "../../api/post/purchase";
-import pay from "../../assets/img/pay.webp";
-import type { IRoomItem } from "../../shared/types/api/showroom";
 import toast from "react-hot-toast";
+
+import Button from "../common/Button";
+
+import { purchaseItems } from "../../api/post/purchase";
+import type { IRoomItem } from "../../shared/types/api/showroom";
+import { EP_ITEM_PURCHASE } from "../../shared/constant/endpoints";
+import pay from "../../assets/img/pay.webp";
 
 interface IProps {
   setIsModalOn: Dispatch<SetStateAction<boolean>>;

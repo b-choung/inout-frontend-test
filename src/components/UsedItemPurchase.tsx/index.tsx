@@ -1,10 +1,12 @@
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import useSWR from "swr";
+
 import Item from "./Item";
 import Top from "./Top";
 import Bottom from "./Bottom";
-import { EP_PURCHASED } from "../../api/endpoints";
+
 import type { IRoomItem } from "../../shared/types/api/showroom";
+import { EP_PURCHASED } from "../../shared/constant/endpoints";
 
 interface IProps {
   itemsData: IRoomItem[];

@@ -1,8 +1,10 @@
 import type { Dispatch, SetStateAction } from "react";
+
 import Info from "./Info";
 import Owner from "./Owner";
 import TopImage from "./TopImage";
 import UsedItems from "./UsedItems";
+
 import type { IShowroomDetail } from "../../../../shared/types/api/showroom";
 
 interface IProps {

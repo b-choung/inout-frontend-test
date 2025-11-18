@@ -1,19 +1,24 @@
 import { useState } from "react";
+import { useParams } from "react-router-dom";
 import useSWR from "swr";
 import { Toaster } from "react-hot-toast";
+
 import Nav from "../components/nav/Nav";
 import Recommend from "../components/showRoom/detail/Recommend";
 import Room from "../components/showRoom/detail/Room";
-import { useParams } from "react-router-dom";
-import { EP_BOTTOM_SECTION, EP_SHOWROOM_DETAIL } from "../api/endpoints";
 import Top from "../components/common/Top";
 import Bottom from "../components/common/Bottom";
 import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
-import type { IRoomItem } from "../shared/types/api/showroom.ts";
+
+import {
+  EP_BOTTOM_SECTION,
+  EP_SHOWROOM_DETAIL,
+} from "../shared/constant/endpoints.ts";
 import { TOAST_OPTIONS } from "../shared/constant/toast.ts";
+import type { IRoomItem } from "../shared/types/api/showroom.ts";
 
 function ShowRoomDetail() {
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);

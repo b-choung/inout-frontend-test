@@ -1,5 +1,5 @@
-import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useEffect, useState } from "react";
+import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { useDragPosition } from "../../shared/hooks/useDragPosition";
 
 interface IProps {

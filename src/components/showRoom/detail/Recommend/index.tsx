@@ -1,6 +1,7 @@
 import List from "./List";
-import { useMultiple } from "../../../../api/useMultiple";
-import { EP_BOTTOM_SECTION_ITEMS } from "../../../../api/endpoints";
+
+import { useMultiple } from "../../../../shared/hooks/useMultiple";
+import { EP_BOTTOM_SECTION_ITEMS } from "../../../../shared/constant/endpoints";
 import type { IRecommend } from "../../../../shared/types/api/recommend";
 
 interface IProps {
