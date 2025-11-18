@@ -32,12 +32,19 @@ export default function BottomSheet({
   const sheetTranslateY = visible ? translateY : sheetHeight;
 
   useEffect(() => {
+    const originalStyle = document.body.style.overflow;
+
     if (isBottomSheetOpen) {
       setTransitionEnabled(true);
       requestAnimationFrame(() => setVisible(true));
+      document.body.style.overflow = "hidden";
     } else {
       setVisible(false);
     }
+
+    return () => {
+      document.body.style.overflow = originalStyle;
+    };
   }, [isBottomSheetOpen]);
 
   useEffect(() => {
@@ -49,11 +56,7 @@ export default function BottomSheet({
   return (
     <div
       onClick={onClickDim}
-      className={`fixed top-11 bottom-[34px] w-[375px] bg-black/50 transition-opacity duration-300 ${
-        isBottomSheetOpen
-          ? "opacity-100 pointer-events-auto"
-          : "opacity-0 pointer-events-none"
-      }`}
+      className="fixed top-11 bottom-[34px] w-[375px] bg-black/50"
     >
       <div
         onTransitionEnd={onTransitionEnd}
