@@ -10,6 +10,7 @@ import Bottom from "../components/common/Bottom";
 import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
+import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
 
 function ShowRoomDetail() {
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
@@ -39,7 +40,11 @@ function ShowRoomDetail() {
           />
         </BottomSheet>
       )}
-      {isModalOn && <Modal />}
+      {isModalOn && (
+        <Modal>
+          <PurchaseConfirm />
+        </Modal>
+      )}
     </div>
   );
 }
