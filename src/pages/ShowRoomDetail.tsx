@@ -12,6 +12,7 @@ import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
+import Reset from "../components/Reset.tsx";
 
 import {
   EP_BOTTOM_SECTION,
@@ -29,38 +30,41 @@ function ShowRoomDetail() {
   const { data: sectionsData } = useSWR(EP_BOTTOM_SECTION);
 
   return (
-    <div className="relative pt-11 pb-[34px] w-[375px] mx-auto">
-      <Top />
-      <Nav />
-      {roomData && (
-        <Room data={roomData} setIsBottomSheetOpen={setIsBottomSheetOpen} />
-      )}
-      <div className="h-2.5 bg-[#EEF1F3]" />
-      {sectionsData && <Recommend sectionData={sectionsData} />}
-      <Bottom />
-      {isBottomSheetOpen && (
-        <BottomSheet
-          isBottomSheetOpen={isBottomSheetOpen}
-          setIsBottomSheetOpen={setIsBottomSheetOpen}
-        >
-          <UsedItemPurchase
-            checkedList={checkedList}
-            setCheckedList={setCheckedList}
-            itemsData={roomData?.room_items ?? []}
-            setIsModalOn={setIsModalOn}
-          />
-        </BottomSheet>
-      )}
-      {isModalOn && (
-        <Modal>
-          <PurchaseConfirm
-            setIsModalOn={setIsModalOn}
-            checkedList={checkedList}
-          />
-        </Modal>
-      )}
-      <Toaster {...TOAST_OPTIONS} />
-    </div>
+    <>
+      <div className="relative pt-11 pb-[34px] w-[375px] mx-auto">
+        <Top />
+        <Nav />
+        {roomData && (
+          <Room data={roomData} setIsBottomSheetOpen={setIsBottomSheetOpen} />
+        )}
+        <div className="h-2.5 bg-[#EEF1F3]" />
+        {sectionsData && <Recommend sectionData={sectionsData} />}
+        <Bottom />
+        {isBottomSheetOpen && (
+          <BottomSheet
+            isBottomSheetOpen={isBottomSheetOpen}
+            setIsBottomSheetOpen={setIsBottomSheetOpen}
+          >
+            <UsedItemPurchase
+              checkedList={checkedList}
+              setCheckedList={setCheckedList}
+              itemsData={roomData?.room_items ?? []}
+              setIsModalOn={setIsModalOn}
+            />
+          </BottomSheet>
+        )}
+        {isModalOn && (
+          <Modal>
+            <PurchaseConfirm
+              setIsModalOn={setIsModalOn}
+              checkedList={checkedList}
+            />
+          </Modal>
+        )}
+        <Toaster {...TOAST_OPTIONS} />
+      </div>
+      <Reset />
+    </>
   );
 }
 

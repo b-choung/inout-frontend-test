@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import MSign from "../icon/MSign";
 import Wifi from "../icon/Wifi";
 import Battery from "../icon/Battery";
+import Reset from "../Reset";
 
 export default function Top() {
   const [time, setTime] = useState<string>("");
@@ -36,7 +37,10 @@ export default function Top() {
 
   return (
     <div className="fixed top-0 flex justify-between items-center pl-[34.45px] pr-[14.7px] bg-white w-[375px] h-11">
-      <div className="font-noto font-bold">{time}</div>
+      <div className="flex items-center gap-1">
+        <Reset />
+        <div className="font-noto font-bold">{time}</div>
+      </div>
       <div className="flex gap-[5px]">
         <MSign />
         <Wifi />
