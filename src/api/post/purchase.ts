@@ -1,5 +1,5 @@
 import { post } from "../postFetcher";
-import { EP_ITEM_PURCHASE } from "../endpoints";
+import { EP_ITEM_PURCHASE } from "../../shared/constant/endpoints";
 
 type ItemsPayload = {
   items: number[];
