@@ -30,7 +30,7 @@ function ShowRoomDetail() {
 
   return (
     <>
-      <div className="relative pt-11 pb-[34px] w-[375px] mx-auto">
+      <div className="relative pt-11 pb-[34px] w-[375px] mx-auto shadow-2xl">
         <Top />
         <Nav />
         {roomData && (
