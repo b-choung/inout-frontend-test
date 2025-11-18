@@ -12,7 +12,6 @@ import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
-import Reset from "../components/Reset.tsx";
 
 import {
   EP_BOTTOM_SECTION,
@@ -63,7 +62,6 @@ function ShowRoomDetail() {
         )}
         <Toaster {...TOAST_OPTIONS} />
       </div>
-      <Reset />
     </>
   );
 }
