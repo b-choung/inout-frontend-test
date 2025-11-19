@@ -13,6 +13,7 @@ import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
 import ScrollRestoration from "../components/common/ScrollRestoration.tsx";
+import Loading from "../components/common/Loading.tsx";
 
 import {
   EP_BOTTOM_SECTION,
@@ -33,25 +34,26 @@ function ShowRoomDetail() {
     `${EP_BOTTOM_SECTION}?roomId=${id}`
   );
 
+  if (isRoomLoading || isRecommendLoading) {
+    return (
+      <>
+        <Top />
+        <Loading />
+        <Bottom />
+      </>
+    );
+  }
+
   return (
     <>
       <div className="relative pt-11 pb-[34px] w-[375px] mx-auto shadow-2xl">
         <Top />
         <Nav />
         {roomData && (
-          <Room
-            data={roomData}
-            setIsBottomSheetOpen={setIsBottomSheetOpen}
-            isLoading={isRoomLoading}
-          />
+          <Room data={roomData} setIsBottomSheetOpen={setIsBottomSheetOpen} />
         )}
         <div className="h-2.5 bg-[#EEF1F3]" />
-        {recommendData && (
-          <Recommend
-            recommendData={recommendData}
-            isLoading={isRecommendLoading}
-          />
-        )}
+        {recommendData && <Recommend recommendData={recommendData} />}
         <Bottom />
         {isBottomSheetOpen && (
           <BottomSheet

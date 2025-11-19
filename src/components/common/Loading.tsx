@@ -1,6 +1,6 @@
 export default function Loading() {
   return (
-    <div className="flex justify-center items-center py-30">
+    <div className="flex justify-center items-center min-h-screen">
       <div className="relative">
         <p className="text-[#6b63ff] font-bold">LOADING</p>
         <div className="absolute top-0 right-0 translate-x-full -translate-y-[20%] flex size-2.5">
