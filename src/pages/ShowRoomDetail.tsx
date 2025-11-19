@@ -29,7 +29,7 @@ function ShowRoomDetail() {
   const { data: roomData, isLoading: isRoomLoading } = useSWR(
     EP_SHOWROOM_DETAIL(id || "")
   );
-  const { data: sectionsData, isLoading: isSectionLoading } = useSWR(
+  const { data: recommendData, isLoading: isRecommendLoading } = useSWR(
     `${EP_BOTTOM_SECTION}?roomId=${id}`
   );
 
@@ -46,8 +46,11 @@ function ShowRoomDetail() {
           />
         )}
         <div className="h-2.5 bg-[#EEF1F3]" />
-        {sectionsData && (
-          <Recommend sectionData={sectionsData} isLoading={isSectionLoading} />
+        {recommendData && (
+          <Recommend
+            recommendData={recommendData}
+            isLoading={isRecommendLoading}
+          />
         )}
         <Bottom />
         {isBottomSheetOpen && (

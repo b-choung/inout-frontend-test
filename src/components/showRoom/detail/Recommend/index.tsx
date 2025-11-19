@@ -6,11 +6,11 @@ import { EP_BOTTOM_SECTION_ITEMS } from "../../../../shared/constant/endpoints";
 import type { IRecommend } from "../../../../shared/types/api/recommend";
 
 interface IProps {
-  sectionData: IRecommend[];
+  recommendData: IRecommend[];
   isLoading: boolean;
 }
-export default function Recommend({ sectionData, isLoading }: IProps) {
-  const urls = sectionData.map((section) =>
+export default function Recommend({ recommendData, isLoading }: IProps) {
+  const urls = recommendData.map((section) =>
     EP_BOTTOM_SECTION_ITEMS(section.section_idx)
   );
   const { data: sectionItems } = useMultiple(urls);
@@ -23,9 +23,9 @@ export default function Recommend({ sectionData, isLoading }: IProps) {
     <>
       {sectionItems.length > 0 && (
         <div className="px-5 pb-10">
-          {sectionData.map((section, idx) => (
+          {recommendData.map((section, idx) => (
             <List
-              sectionData={sectionData[idx]}
+              recommendData={recommendData[idx]}
               listData={sectionItems[idx]}
               key={section.section_idx}
             />

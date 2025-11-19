@@ -9,18 +9,18 @@ import type {
 import useEmblaCarousel from "embla-carousel-react";
 
 interface IProps {
-  sectionData: IRecommend;
+  recommendData: IRecommend;
   listData: IRecommendList;
 }
 
-export default function List({ sectionData, listData }: IProps) {
+export default function List({ recommendData, listData }: IProps) {
   const scrollRef = useRef<HTMLUListElement>(null);
   const [emblaRef] = useEmblaCarousel({ dragFree: true });
 
   return (
     <section className="pt-[45px]">
       <p className="pb-5 text-[18px] font-bold text-tight">
-        {sectionData.name}
+        {recommendData.name}
       </p>
       <div className="overflow-hidden" ref={emblaRef}>
         <ul ref={scrollRef} className="flex gap-2.5 touch-pan-y">
