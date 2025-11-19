@@ -1,9 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
 import useSWR from "swr";
 
-import CheckFalse from "../icon/CheckFalse";
-import CheckTrue from "../icon/CheckTrue";
 import Apple from "../icon/Apple";
+import Checkbox from "../common/Checkbox";
 
 import type { IRoomItem } from "../../shared/types/api/showroom";
 import { EP_POINT } from "../../shared/constant/endpoints";
@@ -37,9 +36,11 @@ export default function Top({
       </p>
       <div className="flex justify-between px-5 py-3.5">
         <div className="flex items-center gap-4">
-          <div onClick={onClickAllCheck}>
-            {isAllChecked ? <CheckTrue /> : <CheckFalse />}
-          </div>
+          <Checkbox
+            label="전체 선택"
+            isChecked={isAllChecked}
+            onChange={onClickAllCheck}
+          />
           <p className="text-[14px] font-bold text-tight">전체 선택</p>
         </div>
         <div className="flex items-center gap-[7.4px]">

@@ -1,9 +1,7 @@
 import { type Dispatch, type SetStateAction } from "react";
 
 import Apple from "../icon/Apple";
-import CheckDisabled from "../icon/CheckDisabled";
-import CheckFalse from "../icon/CheckFalse";
-import CheckTrue from "../icon/CheckTrue";
+import Checkbox from "../common/Checkbox";
 
 import type { IRoomItem } from "../../shared/types/api/showroom";
 
@@ -29,18 +27,14 @@ export default function Item({
     });
   };
 
-  const renderCheckIcon = () => {
-    if (isPurchased) return <CheckDisabled />;
-    return (
-      <div onClick={onClickCheckbox}>
-        {isChecked ? <CheckTrue /> : <CheckFalse />}
-      </div>
-    );
-  };
-
   return (
     <li className="flex items-center">
-      {renderCheckIcon()}
+      <Checkbox
+        label={`${data.name} 선택`}
+        isChecked={isChecked}
+        disabled={isPurchased}
+        onChange={onClickCheckbox}
+      />
       <div className={`flex mx-5 w-[220px] ${isPurchased && "opacity-[0.3]"}`}>
         <div className="flex justify-center items-center w-[52px] aspect-square rounded-[10px] overflow-hidden">
           <img src={data.img_thumb} alt={data.name} />
