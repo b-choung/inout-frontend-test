@@ -81,7 +81,7 @@ function Home() {
           cursor: "pointer",
         }}
         onClick={() => {
-          navigate("/showRoom/123");
+          navigate("/showRoom/6916");
         }}
       >
         쇼룸 상세 페이지로 이동

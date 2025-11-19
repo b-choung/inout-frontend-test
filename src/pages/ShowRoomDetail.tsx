@@ -6,14 +6,14 @@ import { Toaster } from "react-hot-toast";
 import Nav from "../components/nav/Nav";
 import Recommend from "../components/showRoom/detail/Recommend";
 import Room from "../components/showRoom/detail/Room";
-import Top from "../components/common/Top";
-import Bottom from "../components/common/Bottom";
 import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
 import ScrollRestoration from "../components/common/ScrollRestoration.tsx";
 import Loading from "../components/common/Loading.tsx";
+import Fallback from "../components/common/Fallback.tsx";
+import Layout from "../components/common/Layout.tsx";
 
 import {
   EP_BOTTOM_SECTION,
@@ -21,6 +21,7 @@ import {
 } from "../shared/constant/endpoints.ts";
 import { TOAST_OPTIONS } from "../shared/constant/toast.ts";
 import type { IRoomItem } from "../shared/types/api/showroom.ts";
+import { isEmpty } from "../shared/utils/index.ts";
 
 function ShowRoomDetail() {
   const [isBottomSheetOpen, setIsBottomSheetOpen] = useState(false);
@@ -36,50 +37,52 @@ function ShowRoomDetail() {
 
   if (isRoomLoading || isRecommendLoading) {
     return (
-      <>
-        <Top />
+      <Layout>
         <Loading />
-        <Bottom />
-      </>
+      </Layout>
+    );
+  }
+
+  if (isEmpty(roomData) || isEmpty(recommendData)) {
+    return (
+      <Layout>
+        <Fallback />
+      </Layout>
     );
   }
 
   return (
-    <>
-      <div className="relative pt-11 pb-[34px] w-[375px] mx-auto shadow-2xl">
-        <Top />
-        <Nav />
-        {roomData && (
-          <Room data={roomData} setIsBottomSheetOpen={setIsBottomSheetOpen} />
-        )}
-        <div className="h-2.5 bg-[#EEF1F3]" />
-        {recommendData && <Recommend recommendData={recommendData} />}
-        <Bottom />
-        {isBottomSheetOpen && (
-          <BottomSheet
-            isBottomSheetOpen={isBottomSheetOpen}
-            setIsBottomSheetOpen={setIsBottomSheetOpen}
-          >
-            <UsedItemPurchase
-              checkedList={checkedList}
-              setCheckedList={setCheckedList}
-              itemsData={roomData?.room_items ?? []}
-              setIsModalOn={setIsModalOn}
-            />
-          </BottomSheet>
-        )}
-        {isModalOn && (
-          <Modal>
-            <PurchaseConfirm
-              setIsModalOn={setIsModalOn}
-              checkedList={checkedList}
-            />
-          </Modal>
-        )}
-        <Toaster {...TOAST_OPTIONS} />
-      </div>
+    <Layout>
+      <Nav />
+
+      <Room data={roomData} setIsBottomSheetOpen={setIsBottomSheetOpen} />
+      <div className="h-2.5 bg-[#EEF1F3]" />
+      <Recommend recommendData={recommendData} />
+
+      {isBottomSheetOpen && (
+        <BottomSheet
+          isBottomSheetOpen={isBottomSheetOpen}
+          setIsBottomSheetOpen={setIsBottomSheetOpen}
+        >
+          <UsedItemPurchase
+            checkedList={checkedList}
+            setCheckedList={setCheckedList}
+            itemsData={roomData?.room_items ?? []}
+            setIsModalOn={setIsModalOn}
+          />
+        </BottomSheet>
+      )}
+      {isModalOn && (
+        <Modal>
+          <PurchaseConfirm
+            setIsModalOn={setIsModalOn}
+            checkedList={checkedList}
+          />
+        </Modal>
+      )}
+      <Toaster {...TOAST_OPTIONS} />
       <ScrollRestoration />
-    </>
+    </Layout>
   );
 }
 
