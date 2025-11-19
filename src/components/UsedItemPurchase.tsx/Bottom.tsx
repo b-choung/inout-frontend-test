@@ -29,6 +29,7 @@ export default function Bottom({ setIsModalOn, checkedList }: IProps) {
       </div>
       <Button
         onClick={onClickPurchase}
+        disabled={checkedList.length === 0}
         className="text-[15px] font-medium leading-[100%] tracking-[-0.615px]"
       >
         구매하기
