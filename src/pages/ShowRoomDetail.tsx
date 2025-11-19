@@ -26,8 +26,12 @@ function ShowRoomDetail() {
   const [isModalOn, setIsModalOn] = useState(false);
   const [checkedList, setCheckedList] = useState<IRoomItem[]>([]);
   const { id } = useParams();
-  const { data: roomData } = useSWR(EP_SHOWROOM_DETAIL(id || ""));
-  const { data: sectionsData } = useSWR(`${EP_BOTTOM_SECTION}?roomId=${id}`);
+  const { data: roomData, isLoading: isRoomLoading } = useSWR(
+    EP_SHOWROOM_DETAIL(id || "")
+  );
+  const { data: sectionsData, isLoading: isSectionLoading } = useSWR(
+    `${EP_BOTTOM_SECTION}?roomId=${id}`
+  );
 
   return (
     <>
@@ -35,10 +39,16 @@ function ShowRoomDetail() {
         <Top />
         <Nav />
         {roomData && (
-          <Room data={roomData} setIsBottomSheetOpen={setIsBottomSheetOpen} />
+          <Room
+            data={roomData}
+            setIsBottomSheetOpen={setIsBottomSheetOpen}
+            isLoading={isRoomLoading}
+          />
         )}
         <div className="h-2.5 bg-[#EEF1F3]" />
-        {sectionsData && <Recommend sectionData={sectionsData} />}
+        {sectionsData && (
+          <Recommend sectionData={sectionsData} isLoading={isSectionLoading} />
+        )}
         <Bottom />
         {isBottomSheetOpen && (
           <BottomSheet
