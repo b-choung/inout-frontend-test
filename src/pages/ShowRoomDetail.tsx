@@ -12,6 +12,7 @@ import BottomSheet from "../components/common/BottomSheet";
 import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
+import ScrollRestoration from "../components/common/ScrollRestoration.tsx";
 
 import {
   EP_BOTTOM_SECTION,
@@ -62,6 +63,7 @@ function ShowRoomDetail() {
         )}
         <Toaster {...TOAST_OPTIONS} />
       </div>
+      <ScrollRestoration />
     </>
   );
 }
