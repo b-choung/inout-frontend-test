@@ -1,8 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
-import Button from "../common/Button";
-import Apple from "../icon/Apple";
 
-import type { IRoomItem } from "../../shared/types/api/showroom";
+import Apple from "../../icon/Apple";
+import Button from "../../common/Button";
+import type { IRoomItem } from "../../../shared/types/api/showroom";
 
 interface IProps {
   setIsModalOn: Dispatch<SetStateAction<boolean>>;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import Back from "../icon/Back";
 import { useNavigate } from "react-router-dom";
+import Back from "../icon/Back";
 
 export default function Nav() {
   const navigate = useNavigate();

@@ -1,11 +1,10 @@
 import type { Dispatch, SetStateAction } from "react";
 import useSWR from "swr";
 
-import Apple from "../icon/Apple";
-import Checkbox from "../common/Checkbox";
-
-import type { IRoomItem } from "../../shared/types/api/showroom";
-import { EP_POINT } from "../../shared/constant/endpoints";
+import Apple from "../../icon/Apple";
+import Checkbox from "../../common/Checkbox";
+import { EP_POINT } from "../../../shared/constant/endpoints";
+import type { IRoomItem } from "../../../shared/types/api/showroom";
 
 interface IProps {
   total: number;

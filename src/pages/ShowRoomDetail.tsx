@@ -2,11 +2,11 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
-import Nav from "../components/nav/Nav";
+import Nav from "../components/common/Nav";
 import Recommend from "../components/showRoom/detail/Recommend";
 import Room from "../components/showRoom/detail/Room";
 import BottomSheet from "../components/common/BottomSheet";
-import UsedItemPurchase from "../components/UsedItemPurchase.tsx";
+import UsedItemPurchase from "../components/bottomSheetContent/UsedItemPurchase.tsx";
 import Modal from "../components/common/Modal.tsx";
 import PurchaseConfirm from "../components/modalContent/PurchaseConfirm.tsx";
 import ScrollRestoration from "../components/common/ScrollRestoration.tsx";

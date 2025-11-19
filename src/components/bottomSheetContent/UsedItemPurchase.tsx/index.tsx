@@ -5,8 +5,8 @@ import Item from "./Item";
 import Top from "./Top";
 import Bottom from "./Bottom";
 
-import type { IRoomItem } from "../../shared/types/api/showroom";
-import { EP_PURCHASED } from "../../shared/constant/endpoints";
+import { EP_PURCHASED } from "../../../shared/constant/endpoints";
+import type { IRoomItem } from "../../../shared/types/api/showroom";
 
 interface IProps {
   itemsData: IRoomItem[];
