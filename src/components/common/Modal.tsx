@@ -11,7 +11,7 @@ export default function Modal({ children }: IProps) {
   }, []);
 
   return (
-    <div className="fixed top-11 bg-black/50 w-[375px] h-full">
+    <div className="fixed top-11 z-50 bg-black/50 w-[375px] h-full">
       <section
         className={`absolute top-1/2 left-1/2 -translate-x-1/2 p-[30px] pt-[38px] bg-white rounded-[26px] transition duration-300 ease-out ${
           visible

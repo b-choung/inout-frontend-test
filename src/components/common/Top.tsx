@@ -36,7 +36,7 @@ export default function Top() {
   }, []);
 
   return (
-    <div className="fixed top-0 flex justify-between items-center pl-[34.45px] pr-[14.7px] bg-white w-[375px] h-11">
+    <div className="fixed top-0 z-10 flex justify-between items-center pl-[34.45px] pr-[14.7px] bg-white w-[375px] h-11">
       <div className="flex items-center gap-1">
         <Reset />
         <div className="font-noto font-bold">{time}</div>

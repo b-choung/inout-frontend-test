@@ -6,7 +6,7 @@ interface IProps {
 
 export default function Info({ categories, title, desc }: IProps) {
   return (
-    <section className="mb-9 text-center">
+    <section className="mb-9 text-center px-[51.5px]">
       <ul className="flex justify-center gap-2 mb-[18px]">
         {categories.map((category) => (
           <li

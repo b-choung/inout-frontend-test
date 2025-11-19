@@ -56,7 +56,7 @@ export default function BottomSheet({
   return (
     <div
       onClick={onClickDim}
-      className="fixed top-11 bottom-[34px] w-[375px] bg-black/50"
+      className="fixed top-11 bottom-[34px] z-50 w-[375px] bg-black/50"
     >
       <div
         onTransitionEnd={onTransitionEnd}
