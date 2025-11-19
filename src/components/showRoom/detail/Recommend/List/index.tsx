@@ -12,7 +12,7 @@ interface IProps {
 export default function List({ sectionData, listData }: IProps) {
   return (
     <section className="pt-[45px]">
-      <p className="pb-5 text-[18px] font-bold leading-[120%]">
+      <p className="pb-5 text-[18px] font-bold text-tight">
         {sectionData.name}
       </p>
       <Item data={listData.items} />

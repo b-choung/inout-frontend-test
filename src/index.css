@@ -88,6 +88,11 @@ body {
   font-family: "Cafe24 Ssurround", "Noto Sans KR";
 }
 
+.text-tight {
+  line-height: 120%;
+  letter-spacing: -0.5px;
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none; /* IE, Edge */
   scrollbar-width: none; /* Firefox */

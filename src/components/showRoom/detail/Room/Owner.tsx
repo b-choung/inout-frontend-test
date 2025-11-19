@@ -12,7 +12,7 @@ export default function Owner({ name, profile }: IProps) {
         <div className="w-[34px] h-[34px] rounded-full overflow-hidden border border-[#E6E7EA]">
           <img src={profile === "0" ? defaultProfile : profile} alt="name" />
         </div>
-        <div className="leading-[120%]">
+        <div className="text-tight">
           <p className="text-[#6D727B] text-[11px] font-medium">방주인.</p>
           <p className="font-noto text-[13px] font-medium">{name}</p>
         </div>

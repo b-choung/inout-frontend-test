@@ -46,14 +46,12 @@ export default function Item({
           <img src={data.img_thumb} alt={data.name} />
         </div>
         <div className="flex-1 pl-[18px] py-1">
-          <p className="pb-[7px] text-[13px] font-medium leading-[120%] tracking-[-0.5px]">
+          <p className="pb-[7px] text-[13px] font-medium text-tight">
             {data.name}
           </p>
           <div className="flex gap-[3.92px]">
             <Apple />
-            <p className="font-semibold leading-[120%] tracking-[-0.5px]">
-              {data.price}
-            </p>
+            <p className="font-semibold text-tight">{data.price}</p>
           </div>
         </div>
       </div>

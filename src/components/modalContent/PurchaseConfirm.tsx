@@ -73,18 +73,18 @@ export default function PurchaseConfirm({ setIsModalOn, checkedList }: IProps) {
           variant="secondary"
           width={76}
           height={50}
-          className="font-cafe text-[14px] leading-[120%] tracking-[-0.5px]"
+          className="font-cafe text-[14px] text-tight"
         >
           아니오
         </Button>
         <Button
           onClick={onClickPurchase}
-          className="font-cafe text-[14px] leading-[120%] tracking-[-0.5px]"
+          className="font-cafe text-[14px] text-tight"
         >
           네 좋아요!
         </Button>
       </div>
-      <p className="text-center text-[13px] text-[#6D727B] font-medium leading-[120%] tracking-[-0.5px]">
+      <p className="text-center text-[13px] text-[#6D727B] font-medium text-tight">
         구매한 아이템으로 꾸민 방은 저장 가능!
       </p>
     </section>

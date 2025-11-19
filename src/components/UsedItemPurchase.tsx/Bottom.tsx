@@ -22,9 +22,7 @@ export default function Bottom({ setIsModalOn, checkedList }: IProps) {
         <p className="text-[15px] font-bold">합계</p>
         <div className="flex items-center gap-[8.27px]">
           <Apple width={22} height={22} />
-          <p className="text-[18px] font-bold leading-[120%] tracking-[-0.5px]">
-            {totalPrice}
-          </p>
+          <p className="text-[18px] font-bold text-tight">{totalPrice}</p>
         </div>
       </div>
       <Button

@@ -40,13 +40,11 @@ export default function Top({
           <div onClick={onClickAllCheck}>
             {isAllChecked ? <CheckTrue /> : <CheckFalse />}
           </div>
-          <p className="text-[14px] font-bold leading-[120%] tracking-[-0.5px]">
-            전체 선택
-          </p>
+          <p className="text-[14px] font-bold text-tight">전체 선택</p>
         </div>
         <div className="flex items-center gap-[7.4px]">
           <Apple />
-          <p className="font-cafe text-[14px] leading-[120%] tracking-[-0.5px]">
+          <p className="font-cafe text-[14px] text-tight">
             보유 <b>{data && data.balance}</b>
           </p>
         </div>
