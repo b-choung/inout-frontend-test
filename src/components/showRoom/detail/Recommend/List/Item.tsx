@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useDrag } from "@use-gesture/react";
 
 import defaultProfile from "../../../../../assets/img/profile_default.webp";
@@ -10,6 +10,7 @@ interface IProps {
 }
 
 export default function Item({ data }: IProps) {
+  const { id } = useParams();
   const navigate = useNavigate();
   const scrollRef = useRef<HTMLUListElement>(null);
 
@@ -40,14 +41,20 @@ export default function Item({ data }: IProps) {
       {data.map((item) => (
         <li
           onClick={() => onClickItem(item.showroom_idx)}
-          className="cursor-pointer"
+          className={`${
+            Number(id) === item.showroom_idx
+              ? "cursor-not-allowed"
+              : "cursor-pointer"
+          }`}
           key={item.showroom_idx}
         >
           <div className="w-[148px] h-[193px] rounded-2xl overflow-hidden">
             <img src={item.thumb_img} draggable={false} alt={item.title} />
           </div>
           <div>
-            <p className="text-[13px] font-medium">{item.title}</p>
+            <p className="w-[140px] text-[13px] font-medium truncate">
+              {item.title}
+            </p>
             <div className="flex gap-1.5">
               <div className="w-4 h-4 rounded-full overflow-hidden">
                 <img
