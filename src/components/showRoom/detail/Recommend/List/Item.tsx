@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { useDrag } from "@use-gesture/react";
 
 import defaultProfile from "../../../../../assets/img/profile_default.webp";
@@ -9,7 +10,13 @@ interface IProps {
 }
 
 export default function Item({ data }: IProps) {
+  const navigate = useNavigate();
   const scrollRef = useRef<HTMLUListElement>(null);
+
+  const onClickItem = (roomId: number) => {
+    navigate(`/showRoom/${roomId}`);
+  };
+
   useDrag(
     ({ delta }) => {
       const deltaX = delta[0];
@@ -31,7 +38,11 @@ export default function Item({ data }: IProps) {
       className="flex gap-2.5 overflow-hidden touch-pan-y select-none"
     >
       {data.map((item) => (
-        <li key={item.showroom_idx}>
+        <li
+          onClick={() => onClickItem(item.showroom_idx)}
+          className="cursor-pointer"
+          key={item.showroom_idx}
+        >
           <div className="w-[148px] h-[193px] rounded-2xl overflow-hidden">
             <img src={item.thumb_img} draggable={false} alt={item.title} />
           </div>

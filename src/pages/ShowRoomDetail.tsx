@@ -27,7 +27,7 @@ function ShowRoomDetail() {
   const [checkedList, setCheckedList] = useState<IRoomItem[]>([]);
   const { id } = useParams();
   const { data: roomData } = useSWR(EP_SHOWROOM_DETAIL(id || ""));
-  const { data: sectionsData } = useSWR(EP_BOTTOM_SECTION);
+  const { data: sectionsData } = useSWR(`${EP_BOTTOM_SECTION}?roomId=${id}`);
 
   return (
     <>
